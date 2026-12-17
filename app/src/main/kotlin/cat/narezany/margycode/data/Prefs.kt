@@ -24,6 +24,8 @@ data class Prefs(
     val localContext: Int = 16384,
     /** Models on the phone get opencode's tools too; off, they just talk, with a prompt ten times shorter. */
     val localTools: Boolean = false,
+    /** Remote opencode server URL (e.g. http://192.168.0.10:4096). Empty = local engine. */
+    val server: String = "",
 ) {
     fun json() = jsonOf(
         "model" to model,
@@ -37,6 +39,7 @@ data class Prefs(
         "sync" to sync,
         "localContext" to localContext,
         "localTools" to localTools,
+        "server" to server,
     )
 
     companion object {
@@ -56,6 +59,7 @@ data class Prefs(
                 sync = o.optBoolean("sync"),
                 localContext = o.optInt("localContext", 16384),
                 localTools = o.optBoolean("localTools"),
+                server = o.str("server") ?: "",
             )
         }
 

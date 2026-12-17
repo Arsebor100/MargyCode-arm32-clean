@@ -15,10 +15,10 @@ class ApiError(val code: Int, message: String) : Exception(message)
 /** opencode's HTTP API, as its own desktop app uses it. */
 class Api(private val engine: Engine) {
     private fun open(path: String): HttpURLConnection {
-        val c = URL("http://127.0.0.1:${engine.port}$path").openConnection() as HttpURLConnection
+        val c = URL("http://${engine.host}:${engine.port}$path").openConnection() as HttpURLConnection
         c.connectTimeout = 5_000
         c.readTimeout = 120_000
-        c.setRequestProperty("Authorization", engine.auth())
+        if (engine.password.isNotEmpty()) c.setRequestProperty("Authorization", engine.auth())
         return c
     }
 

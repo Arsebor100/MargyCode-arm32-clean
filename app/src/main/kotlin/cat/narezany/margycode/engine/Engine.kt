@@ -1,9 +1,11 @@
 package cat.narezany.margycode.engine
 
 import android.content.Context
+import android.net.Uri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import cat.narezany.margycode.data.Prefs
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.ServerSocket
@@ -20,10 +22,15 @@ import java.util.Base64
  */
 class Engine(private val context: Context) {
     private var process: Process? = null
+    var host: String = "127.0.0.1"
+        private set
     var port = 0
         private set
-    val password: String = ByteArray(24).also { SecureRandom().nextBytes(it) }
+    var password: String = ByteArray(24).also { SecureRandom().nextBytes(it) }
         .let { Base64.getUrlEncoder().withoutPadding().encodeToString(it) }
+        private set
+    var remote: Boolean = false
+        private set
 
     val home get() = File(context.filesDir, "home")
     /** The folder opencode treats as the project: its tools read and write here. */
@@ -31,7 +38,7 @@ class Engine(private val context: Context) {
     val config get() = File(home, ".config/opencode")
     val log get() = File(context.filesDir, "opencode.log")
 
-    val running get() = process?.isAlive == true
+    val running get() = remote || process?.isAlive == true
     private val tmp get() = File(context.cacheDir, "tmp")
 
     /** More environment for opencode and what it runs (Claude Code's paths). */
@@ -52,6 +59,23 @@ class Engine(private val context: Context) {
 
     suspend fun start(): Unit = withContext(Dispatchers.IO) {
         if (running) return@withContext
+        val cfg = Prefs.load(context)
+        val server = cfg.server.trim().removeSuffix("/")
+        if (server.isNotEmpty()) {
+            val uri = Uri.parse(if ("://" in server) server else "http://$server")
+            host = uri.host ?: "127.0.0.1"
+            port = if (uri.port > 0) uri.port else 4096
+            password = uri.userInfo?.substringAfter(':', "") ?: ""
+            remote = true
+            val deadline = System.currentTimeMillis() + 15_000
+            while (System.currentTimeMillis() < deadline) {
+                if (ping()) return@withContext
+                delay(500)
+            }
+            error("remote opencode not reachable: $host:$port")
+        }
+        remote = false
+        host = "127.0.0.1"
         val bin = File(context.applicationInfo.nativeLibraryDir, "libopencode.so")
         if (!bin.exists()) error("opencode is missing from the app: $bin")
         port = ServerSocket(0).use { it.localPort }
@@ -74,16 +98,17 @@ class Engine(private val context: Context) {
     }
 
     private fun ping(): Boolean = runCatching {
-        val c = URL("http://127.0.0.1:$port/api/info").openConnection() as HttpURLConnection
+        val c = URL("http://$host:$port/api/info").openConnection() as HttpURLConnection
         c.connectTimeout = 500
         c.readTimeout = 2000
-        c.setRequestProperty("Authorization", auth())
+        if (password.isNotEmpty()) c.setRequestProperty("Authorization", auth())
         try { c.responseCode == 200 } finally { c.disconnect() }
     }.getOrDefault(false)
 
     fun auth() = "Basic " + Base64.getEncoder().encodeToString("opencode:$password".toByteArray())
 
     fun stop() {
+        if (remote) { remote = false; return }
         process?.destroy()
         process = null
     }

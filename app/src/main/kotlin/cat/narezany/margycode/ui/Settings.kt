@@ -94,6 +94,31 @@ fun SettingsScreen(brain: Brain, back: () -> Unit) {
                 }
             }
             if (folders) FolderDialog(brain) { folders = false }
+
+            var serverEdit by remember { mutableStateOf(false) }
+            Row(Modifier.fillMaxWidth().clickable { serverEdit = true }.padding(horizontal = 24.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(tr("Сервер opencode", "opencode server"))
+                    Text(if (brain.prefs.server.isBlank()) tr("Локальный (встроенный)", "Local (built-in)") else brain.prefs.server,
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            if (serverEdit) {
+                var value by remember { mutableStateOf(brain.prefs.server) }
+                AlertDialog(
+                    onDismissRequest = { serverEdit = false },
+                    title = { Text(tr("Сервер opencode", "opencode server")) },
+                    text = {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(tr("URL сервера (например http://192.168.0.10:4096). Пусто = локальный движок.", "Server URL (e.g. http://192.168.0.10:4096). Empty = local engine."))
+                            OutlinedTextField(value = value, onValueChange = { value = it }, singleLine = true, label = { Text("URL") })
+                        }
+                    },
+                    confirmButton = { TextButton({ brain.update { it.copy(server = value.trim()) }; scope.launch { brain.restart() }; serverEdit = false }) { Text("OK") } },
+                    dismissButton = { TextButton({ serverEdit = false }) { Text(tr("Отмена", "Cancel")) } },
+                )
+            }
             Row(Modifier.fillMaxWidth().clickable { brain.screens.add("linux") }.padding(horizontal = 24.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
