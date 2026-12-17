@@ -142,6 +142,12 @@ each script. `build.sh` signs with a key in `keys/`, which isn't in this
 repository, so make your own. Android will not put your build over the official
 one: remove that first.
 
+## Contributors
+
+- [Narezany](https://narez.xyz) — original MargyCode
+- [arsebor100](https://github.com/arsebor100) — 32-bit (armeabi-v7a) port
+- [opencode-agent[bot]](https://github.com/apps/opencode-agent) — porting assistance
+
 ## Licence
 
 MIT, in [LICENSE](LICENSE).
