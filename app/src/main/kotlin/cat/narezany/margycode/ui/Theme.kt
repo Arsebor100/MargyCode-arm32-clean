@@ -1,4 +1,4 @@
-package cat.narezany.margycode.ui
+﻿package cat.narezany.margycode.ui
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -14,7 +14,7 @@ import cat.narezany.margycode.data.Prefs
 
 // MargyT's mint, the same as Margy Store's.
 private val Light = lightColorScheme(
-    primary = Color(0xFFFF0000), onPrimary = Color.White,
+    primary = Color(0xFF1F6B4F), onPrimary = Color.White,
     primaryContainer = Color(0xFFA8F2D0), onPrimaryContainer = Color(0xFF002116),
     secondary = Color(0xFF4C6358), secondaryContainer = Color(0xFFCFE9DA), onSecondaryContainer = Color(0xFF092017),
     tertiary = Color(0xFF3E6374), tertiaryContainer = Color(0xFFC2E8FC),
@@ -25,7 +25,7 @@ private val Light = lightColorScheme(
     surfaceContainerHighest = Color(0xFFDEE4DE),
 )
 private val Dark = darkColorScheme(
-    primary = Color(0xFFFF0000), onPrimary = Color(0xFF003827),
+    primary = Color(0xFF8DD5B4), onPrimary = Color(0xFF003827),
     primaryContainer = Color(0xFF00513A), onPrimaryContainer = Color(0xFFA8F2D0),
     secondary = Color(0xFFB3CCBE), secondaryContainer = Color(0xFF354B41), onSecondaryContainer = Color(0xFFCFE9DA),
     tertiary = Color(0xFFA6CCE0), tertiaryContainer = Color(0xFF254B5B),
@@ -52,3 +52,4 @@ fun MargyTheme(prefs: Prefs, content: @Composable () -> Unit) {
     }
     MaterialTheme(colorScheme = colours, content = content)
 }
+
