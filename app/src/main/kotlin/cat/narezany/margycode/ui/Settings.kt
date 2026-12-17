@@ -50,7 +50,7 @@ fun SettingsScreen(brain: Brain, back: () -> Unit) {
     Page(tr("Settings", "Settings"), back) { mod ->
         Column(mod.verticalScroll(rememberScrollState()).navigationBarsPadding().imePadding()) {
             Section(tr("Look", "Look"))
-            for ((v, label) in listOf("system" to tr("As the system", "As the system"), "light" to tr("Light", "Light"), "dark" to tr("Dark", "Dark"))) {
+            for ((v, label) in listOf("system" to tr("As the system", "As the system"), "light" to tr("Светлая", "Light"), "dark" to tr("Тёмная", "Dark"))) {
                 Row(Modifier.fillMaxWidth().clickable { brain.update { it.copy(theme = v) } }.padding(horizontal = 12.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     RadioButton(brain.prefs.theme == v, { brain.update { it.copy(theme = v) } })
@@ -62,7 +62,7 @@ fun SettingsScreen(brain: Brain, back: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text(tr("Wallpaper colours", "Wallpaper colours"))
+                    Text(tr("Цвета обоев", "Wallpaper colours"))
                     Text(tr("Instead of the mint", "Instead of the mint"), style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -107,18 +107,18 @@ fun SettingsScreen(brain: Brain, back: () -> Unit) {
 
             Section(tr("Data", "Data"))
             Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton({ brain.screens.add("config") }) { Text(tr("opencode settings (opencode.json)", "opencode settings (opencode.json)")) }
-                OutlinedButton({ brain.restart() }) { Text(tr("Restart opencode", "Restart opencode")) }
-                OutlinedButton({ wipe = true }, enabled = brain.sessions.isNotEmpty()) { Text(tr("Delete every chat", "Delete every chat")) }
+                OutlinedButton({ brain.screens.add("config") }) { Text(tr("Настройки opencode (opencode.json)", "opencode settings (opencode.json)")) }
+                OutlinedButton({ brain.restart() }) { Text(tr("Перезапустить opencode", "Restart opencode")) }
+                OutlinedButton({ wipe = true }, enabled = brain.sessions.isNotEmpty()) { Text(tr("Удалить все чаты", "Delete every chat")) }
             }
 
-            Section(tr("About", "About"))
+            Section(tr("О приложении", "About"))
             Column(Modifier.padding(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Logo(44)
                     Column(Modifier.padding(start = 14.dp)) {
                         Text("MargyCode ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                        Text("arsebor100", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("Narezany", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 Text(tr("Inside runs real opencode 2.2.5 (MIT), built for Android on the official Bun. Keys and chats stay on the phone.", "Inside runs real opencode 2.2.5 (MIT), built for Android on the official Bun. Keys and chats stay on the phone."),
@@ -157,10 +157,10 @@ fun SettingsScreen(brain: Brain, back: () -> Unit) {
 
     if (wipe) AlertDialog(
         onDismissRequest = { wipe = false },
-        title = { Text(tr("Delete every chat?", "Delete every chat?")) },
-        text = { Text(tr("They can't be brought back.", "They can't be brought back.")) },
-        confirmButton = { TextButton({ brain.sessions.toList().forEach { brain.delete(it) }; wipe = false }) { Text(tr("Delete", "Delete")) } },
-        dismissButton = { TextButton({ wipe = false }) { Text(tr("Cancel", "Cancel")) } },
+        title = { Text(tr("Удалить все чаты?", "Delete every chat?")) },
+        text = { Text(tr("Их нельзя будет вернуть.", "They can't be brought back.")) },
+        confirmButton = { TextButton({ brain.sessions.toList().forEach { brain.delete(it) }; wipe = false }) { Text(tr("Удалить", "Delete")) } },
+        dismissButton = { TextButton({ wipe = false }) { Text(tr("Отмена", "Cancel")) } },
     )
 }
 
