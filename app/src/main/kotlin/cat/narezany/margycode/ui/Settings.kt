@@ -1,4 +1,4 @@
-﻿package cat.narezany.margycode.ui
+package cat.narezany.margycode.ui
 
 import android.os.Build
 import androidx.compose.foundation.clickable
@@ -47,10 +47,10 @@ fun SettingsScreen(brain: Brain, back: () -> Unit) {
     LaunchedEffect(Unit) { rules = withContext(Dispatchers.IO) { brain.rulesFile.takeIf { it.exists() }?.readText().orEmpty() } }
     var wipe by remember { mutableStateOf(false) }
     val uri = LocalUriHandler.current
-    Page(tr("Settings", "Settings"), back) { mod ->
+    Page(tr("Настройки", "Settings"), back) { mod ->
         Column(mod.verticalScroll(rememberScrollState()).navigationBarsPadding().imePadding()) {
-            Section(tr("Look", "Look"))
-            for ((v, label) in listOf("system" to tr("As the system", "As the system"), "light" to tr("Светлая", "Light"), "dark" to tr("Тёмная", "Dark"))) {
+            Section(tr("Оформление", "Look"))
+            for ((v, label) in listOf("system" to tr("Как в системе", "As the system"), "light" to tr("Светлая", "Light"), "dark" to tr("Тёмная", "Dark"))) {
                 Row(Modifier.fillMaxWidth().clickable { brain.update { it.copy(theme = v) } }.padding(horizontal = 12.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     RadioButton(brain.prefs.theme == v, { brain.update { it.copy(theme = v) } })
@@ -63,31 +63,32 @@ fun SettingsScreen(brain: Brain, back: () -> Unit) {
             ) {
                 Column(Modifier.weight(1f)) {
                     Text(tr("Цвета обоев", "Wallpaper colours"))
-                    Text(tr("Instead of the mint", "Instead of the mint"), style = MaterialTheme.typography.bodySmall,
+                    Text(tr("Вместо мятного", "Instead of the mint"), style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Switch(brain.prefs.dynamic, { v -> brain.update { it.copy(dynamic = v) } })
             }
 
-            Section(tr("Rules for the model", "Rules for the model"))
-            Text(tr("opencode's global AGENTS.md: what the model keeps in mind in every chat.", "opencode's global AGENTS.md: what the model keeps in mind in every chat."),
+            Section(tr("Правила для модели", "Rules for the model"))
+            Text(tr("Общий AGENTS.md opencode: что модель должна помнить в каждом чате.",
+                "opencode's global AGENTS.md: what the model keeps in mind in every chat."),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp))
             rules?.let { r ->
                 OutlinedTextField(r, { rules = it }, minLines = 3, maxLines = 12,
-                    placeholder = { Text(tr("For example: answer briefly", "For example: answer briefly")) },
+                    placeholder = { Text(tr("Например: отвечай кратко и по-русски", "For example: answer briefly")) },
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp))
                 TextButton({ scope.launch { runCatching { brain.saveRules(r) } } }, Modifier.padding(start = 12.dp)) {
-                    Text(tr("Save the rules", "Save the rules"))
+                    Text(tr("Сохранить правила", "Save the rules"))
                 }
             }
 
-            Section(tr("Files", "Files"))
+            Section(tr("Файлы", "Files"))
             var folders by remember { mutableStateOf(false) }
             Row(Modifier.fillMaxWidth().clickable { folders = true }.padding(horizontal = 24.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text(tr("Folder for new chats", "Folder for new chats"))
+                    Text(tr("Папка для новых чатов", "Folder for new chats"))
                     Text(brain.folderLabel(brain.folder().absolutePath), style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -96,16 +97,16 @@ fun SettingsScreen(brain: Brain, back: () -> Unit) {
             Row(Modifier.fillMaxWidth().clickable { brain.screens.add("linux") }.padding(horizontal = 24.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text(tr("Linux for the model", "Linux for the model"))
+                    Text(tr("Linux для модели", "Linux for the model"))
                     Text(when {
-                        !brain.linux.installed -> tr("Not installed: commands go to Android's shell", "Not installed: commands go to Android's shell")
+                        !brain.linux.installed -> tr("Не установлен: команды идут в оболочку Android", "Not installed: commands go to Android's shell")
                         brain.prefs.linux -> "Alpine ${brain.linux.version.orEmpty()}"
-                        else -> tr("Installed, off", "Installed, off")
+                        else -> tr("Установлен, выключен", "Installed, off")
                     }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
 
-            Section(tr("Data", "Data"))
+            Section(tr("Данные", "Data"))
             Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton({ brain.screens.add("config") }) { Text(tr("Настройки opencode (opencode.json)", "opencode settings (opencode.json)")) }
                 OutlinedButton({ brain.restart() }) { Text(tr("Перезапустить opencode", "Restart opencode")) }
@@ -118,17 +119,19 @@ fun SettingsScreen(brain: Brain, back: () -> Unit) {
                     Logo(44)
                     Column(Modifier.padding(start = 14.dp)) {
                         Text("MargyCode ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                        Text("Narezany", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("arsebor100", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
-                Text(tr("Inside runs real opencode 2.2.5 (MIT), built for Android on the official Bun. Keys and chats stay on the phone.", "Inside runs real opencode 2.2.5 (MIT), built for Android on the official Bun. Keys and chats stay on the phone."),
+                Text(tr("Внутри работает настоящий opencode 2.2.5 (MIT), собранный под Android на официальном Bun. Ключи и чаты хранятся только на телефоне.",
+                    "Inside runs real opencode 2.2.5 (MIT), built for Android on the official Bun. Keys and chats stay on the phone."),
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                Text(tr("Made with Claude Opus 5.5", "Made with Claude Opus 5.5"), style = MaterialTheme.typography.bodySmall,
+                Text(tr("Сделано с Claude Opus 5.5", "Made with Claude Opus 5.5"), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.outline)
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     TextButton({ uri.openUri("https://narez.xyz") }) { Text("narez.xyz") }
                     TextButton({ uri.openUri("https://opencode.ai") }) { Text("opencode.ai") }
                     TextButton({ uri.openUri("https://models.dev") }) { Text("models.dev") }
+                    TextButton({ uri.openUri("https://github.com/arsebor100") }) { Text("github.com/arsebor100") }
                 }
             }
 
@@ -158,10 +161,8 @@ fun SettingsScreen(brain: Brain, back: () -> Unit) {
     if (wipe) AlertDialog(
         onDismissRequest = { wipe = false },
         title = { Text(tr("Удалить все чаты?", "Delete every chat?")) },
-        text = { Text(tr("Их нельзя будет вернуть.", "They can't be brought back.")) },
+        text = { Text(tr("Вернуть их будет нельзя.", "They can't be brought back.")) },
         confirmButton = { TextButton({ brain.sessions.toList().forEach { brain.delete(it) }; wipe = false }) { Text(tr("Удалить", "Delete")) } },
         dismissButton = { TextButton({ wipe = false }) { Text(tr("Отмена", "Cancel")) } },
     )
 }
-
-
