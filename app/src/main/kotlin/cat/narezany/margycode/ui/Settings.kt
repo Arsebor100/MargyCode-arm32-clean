@@ -144,7 +144,7 @@ fun SettingsScreen(brain: Brain, back: () -> Unit) {
                     Logo(44)
                     Column(Modifier.padding(start = 14.dp)) {
                         Text("MargyCode ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                        Text("arsebor100", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("Narezany", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 Text(tr("Внутри работает настоящий opencode 2.2.5 (MIT), собранный под Android на официальном Bun. Ключи и чаты хранятся только на телефоне.",
@@ -156,7 +156,6 @@ fun SettingsScreen(brain: Brain, back: () -> Unit) {
                     TextButton({ uri.openUri("https://narez.xyz") }) { Text("narez.xyz") }
                     TextButton({ uri.openUri("https://opencode.ai") }) { Text("opencode.ai") }
                     TextButton({ uri.openUri("https://models.dev") }) { Text("models.dev") }
-                    TextButton({ uri.openUri("https://github.com/arsebor100") }) { Text("github.com/arsebor100") }
                 }
             }
 
