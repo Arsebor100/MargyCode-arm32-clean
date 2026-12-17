@@ -125,16 +125,33 @@ fun SettingsScreen(brain: Brain, back: () -> Unit) {
                 Text(tr("Р’РЅСѓС‚СЂРё СЂР°Р±РѕС‚Р°РµС‚ РЅР°СЃС‚РѕСЏС‰РёР№ opencode 2.2.5 (MIT), СЃРѕР±СЂР°РЅРЅС‹Р№ РїРѕРґ Android РЅР° РѕС„РёС†РёР°Р»СЊРЅРѕРј Bun. РљР»СЋС‡Рё Рё С‡Р°С‚С‹ С…СЂР°РЅСЏС‚СЃСЏ С‚РѕР»СЊРєРѕ РЅР° С‚РµР»РµС„РѕРЅРµ.",
                     "Inside runs real opencode 2.2.5 (MIT), built for Android on the official Bun. Keys and chats stay on the phone."),
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                Text(tr("32-bit (armeabi-v7a) порт сделал arsebor100 вместе с OpenCode. Оригинальный MargyCode — Narezany.",
-                    "32-bit (armeabi-v7a) port by arsebor100 with OpenCode. Original MargyCode by Narezany."),
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(tr("РЎРґРµР»Р°РЅРѕ СЃ Claude Opus 5.5", "Made with Claude Opus 5.5"), style = MaterialTheme.typography.bodySmall,
+                                Text(tr("РЎРґРµР»Р°РЅРѕ СЃ Claude Opus 5.5", "Made with Claude Opus 5.5"), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.outline)
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     TextButton({ uri.openUri("https://narez.xyz") }) { Text("narez.xyz") }
                     TextButton({ uri.openUri("https://opencode.ai") }) { Text("opencode.ai") }
                     TextButton({ uri.openUri("https://models.dev") }) { Text("models.dev") }
                     TextButton({ uri.openUri("https://github.com/arsebor100") }) { Text("github.com/arsebor100") }
+                }
+            }
+
+            Spacer(Modifier.height(10.dp))
+            androidx.compose.material3.Card(
+                modifier = Modifier.padding(horizontal = 24.dp).fillMaxWidth(),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
+                colors = androidx.compose.material3.CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer
+                )
+            ) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("32-bit port", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    Text("MargyCode ported to armeabi-v7a (32-bit) by arsebor100 with OpenCode.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer)
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        TextButton({ uri.openUri("https://github.com/Arsebor100/MargyCode-arm32-clean") }) { Text("GitHub") }
+                        TextButton({ uri.openUri("https://t.me/arsebor100") }) { Text("Telegram") }
+                    }
                 }
             }
             Spacer(Modifier.height(32.dp))
